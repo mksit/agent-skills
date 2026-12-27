@@ -142,14 +142,14 @@
 
 ## Design Approval
 
-`/egm-review` runs this once, when a review that included Stage 9 concludes:
-after its last gate, after its consolidated report, or after the findings are
-resolved. The `uninterrupted` mode skips the checkpoints, not this question.
+`/egm-review` runs this once, when a review that included Stage 9 concludes
+with no unresolved Blocker or Major. If any is unresolved, do not ask: run
+`/egm-resolve` on the report first. If one is still unresolved after that, name
+it and stop. The `uninterrupted` mode skips the checkpoints, not this question.
 Skip it for a paused review, or when the repository that `origin` names has no
 issues. If no one can answer, create nothing and end with the question.
 
-1. Name that repository, whether it is public, and the count of unresolved
-   Blockers and Majors. Then ask `"Do you approve this design?"`: Option 0
+1. Name that repository and whether it is public. Then ask `"Do you approve this design?"`: Option 0
    `"Approve the design and create its issue"`; Option 1 `"Not yet"`. If the
    design has a `Design issue:` line, Option 0 is `"Approve the design and
    replace the text of its issue"`.
