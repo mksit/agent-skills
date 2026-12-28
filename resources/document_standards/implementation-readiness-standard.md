@@ -34,4 +34,5 @@ The plan must detail these areas if applicable to the proposed changes:
 *   **Actionable Steps**: Precise logic changes, data transformations, and API
     updates for each file.
 *   **Test Plan**: Specific test cases (happy path and edge cases) that must be
-    implemented.
+    implemented. List only the tests that the change needs, not one for each
+    branch.

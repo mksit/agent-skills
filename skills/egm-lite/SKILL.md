@@ -275,8 +275,8 @@ spec triage).
     *   **Execution Standards:** Write precise, production-ready code or clean
         Markdown documentation. Ensure readability, adding explanatory comments
         for non-obvious logic.
-4.  **Test Verification & Self-Repair:** Run the project's test suite covering
-    affected targets (if applicable; for pure doc/spec edits, test verification
+4.  **Test Verification & Self-Repair:** Run only the tests that the change can
+    affect, and run the full suite once, before the final review (if applicable; for pure doc/spec edits, test verification
     is N/A or markdown linting). For a code change, also follow
     [prove](../prove/SKILL.md).
     *   **Autonomous Convergence:** Autonomously resolve mechanical compile,
@@ -353,7 +353,10 @@ line length limits, which count as material issues):
     errors, or unhandled exception paths.
 3.  **Test Coverage & Regression Audit:** Verify the diff includes explicit unit
     test cases targeting newly introduced logic and edge paths, identifying
-    untested branches or missing assertions.
+    untested branches or missing assertions. Also flag a test that the change
+    does not need: one that repeats another test, checks a mock or the
+    internals and not behavior, covers code the diff did not change, or is slow
+    where a narrow test shows the same thing.
 4.  **YAGNI Audit:** Check for methods, parameters, or abstractions deletable
     without breaking the core requirement.
 5.  **Contract & Tag Audit:** Identify lingering **`[⚠️ UNVERIFIED]`** or

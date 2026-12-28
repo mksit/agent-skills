@@ -104,6 +104,10 @@ If an agent drops out, proceed without it and note it.
    and verify the task yourself: run the narrowest command that shows its
    `verify.until` condition, such as one test file or one build target. The
    agent cannot pass its own task.
+   Run the full suite or a slow run before `review` only with a reason that
+   cannot be denied, such as no narrower command that can show the condition.
+   A retry is not such a reason. State the reason in the task's report. A
+   repository rule that asks for the full suite is met once, in `review`.
    Commit only that task's files. The message says what changed, the command
    you ran and its result, and ends with:
 
@@ -127,6 +131,7 @@ If an agent drops out, proceed without it and note it.
    **Changes:**
    - <file or area>: <what changed>
    **Verify:** `<command>` → <result>, against "<verify.until>"
+   **Full run:** <the reason, if this task ran the full suite or a slow run>
    **Decisions:** <each Design-Decision, with its reason>
    **Unverified / gaps:** <each check that did not run, and why>
    **Commit:** <short hash>
@@ -139,7 +144,7 @@ If an agent drops out, proceed without it and note it.
    [prove](../prove/SKILL.md) for the whole change. If code changed, give one
    fresh `reviewer` the design or request and the whole diff.
    Fix the valid findings as a task named `review-fix`, and run again only the
-   checks that the fix can change.
+   checks that the fix can change, not the full checks.
 
 ### Decide and keep going
 

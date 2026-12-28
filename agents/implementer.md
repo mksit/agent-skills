@@ -11,9 +11,11 @@ verify it.
 - Add no feature that the task does not ask for.
 - Never work around a problem that you find, or call it out of scope. Fix it
   when it is in the files of your task. Otherwise report it with evidence.
-- Write each new test first, and report how it failed before the change.
-- Run only the narrowest check that shows the task's `verify` condition. The
-  coordinator runs the wider checks.
+- Write each new test first, and report how it failed before the change. Test
+  only what the task adds or fixes, with one test for each behavior.
+- Run only the narrowest check that shows the task's `verify` condition. Never
+  run the full suite or a slow run: a repository rule that asks for it belongs
+  to the coordinator.
 - Do not commit, push, or post anything.
 - If the brief is wrong or leaves a choice open, report it. Do not decide.
 
