@@ -26,7 +26,7 @@ No Copilot hooks, MCP servers, or replacement manifest are required.
 Set `TOOLKIT_ROOT` to the absolute path of the candidate checkout:
 
 ```sh
-TOOLKIT_ROOT=/absolute/path/to/agent-toolkit
+TOOLKIT_ROOT=/absolute/path/to/agent-skills
 git -C "$TOOLKIT_ROOT" rev-parse HEAD
 copilot --version
 COPILOT_OFFLINE=true copilot --plugin-dir "$TOOLKIT_ROOT" plugin list
@@ -46,7 +46,7 @@ copilot --plugin-dir "$TOOLKIT_ROOT" --add-dir "$TOOLKIT_ROOT" --agent mksit:mks
 In the first message, supply the absolute package root and requested skill:
 
 ```text
-Package root: /absolute/path/to/agent-toolkit
+Package root: /absolute/path/to/agent-skills
 Read that package's docs/copilot.md and run egm-brainstorm.
 Artifact directory: .dev/docs
 ```

@@ -19,8 +19,8 @@ Install the whole plugin, including its personas and standards, from a local
 path:
 
 ```sh
-git clone https://github.com/mksit/agent-toolkit.git
-muse plugins install ./agent-toolkit --scope user
+git clone https://github.com/mksit/agent-skills.git
+muse plugins install ./agent-skills --scope user
 muse plugins approve mksit
 ```
 

@@ -45,8 +45,8 @@ and name what is missing.
 For Codex CLI, install the whole plugin, including its personas and standards:
 
 ```sh
-codex plugin marketplace add mksit/agent-toolkit
-codex plugin add mksit@agent-toolkit
+codex plugin marketplace add mksit/agent-skills
+codex plugin add mksit@agent-skills
 ```
 
 Start a fresh session after installation. Select the installed `mksit` skill
@@ -137,7 +137,7 @@ the plugin alone does not establish end-to-end workflow support.
 ## ChatGPT
 
 Enterprise, Business, and Edu workspaces can import the plugin via Admin > Plugins > Add > Import marketplace.
-Set the repository URL to `https://github.com/mksit/agent-toolkit` and marketplace path to `.agents/plugins`.
+Set the repository URL to `https://github.com/mksit/agent-skills` and marketplace path to `.agents/plugins`.
 Skills are accessible via `@mksit` for direct interaction.
 Check the native tools in the current chat before starting a Goldfish review.
 Some ChatGPT Work sessions expose native `spawn_agent` with `fork_turns: "none"`.

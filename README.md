@@ -11,21 +11,21 @@ Skills for coding agents, in one plugin that works in many harnesses.
 ### Claude Code
 
 ```sh
-claude plugin marketplace add mksit/agent-toolkit
-claude plugin install mksit@agent-toolkit
+claude plugin marketplace add mksit/agent-skills
+claude plugin install mksit@agent-skills
 ```
 
 ### Codex CLI
 
 ```sh
-codex plugin marketplace add mksit/agent-toolkit
-codex plugin add mksit@agent-toolkit
+codex plugin marketplace add mksit/agent-skills
+codex plugin add mksit@agent-skills
 ```
 
 ### Antigravity
 
 ```sh
-agy plugin install https://github.com/mksit/agent-toolkit
+agy plugin install https://github.com/mksit/agent-skills
 ```
 
 The [install guide](docs/harnesses.md#install) covers the other harnesses.

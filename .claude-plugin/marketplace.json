@@ -1,5 +1,5 @@
 {
-  "name": "agent-toolkit",
+  "name": "agent-skills",
   "owner": {
     "name": "mksit"
   },
@@ -12,7 +12,7 @@
         "name": "mksit"
       },
       "category": "development",
-      "homepage": "https://github.com/mksit/agent-toolkit"
+      "homepage": "https://github.com/mksit/agent-skills"
     }
   ]
 }

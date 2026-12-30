@@ -14,17 +14,17 @@ first, then update the copies.
 
 | Harness | Install |
 | --- | --- |
-| Antigravity CLI | `agy plugin install https://github.com/mksit/agent-toolkit` |
+| Antigravity CLI | `agy plugin install https://github.com/mksit/agent-skills` |
 | Antigravity App | Run `/plugin` or see [installation instructions](#antigravity-app-and-antigravity-for-ides) |
 | Antigravity for IDEs | Run `/plugin` or see [installation instructions](#antigravity-app-and-antigravity-for-ides) |
 | Antigravity IDE (standalone) | Not supported; see [installation instructions](#antigravity-app-and-antigravity-for-ides) |
-| Claude Code | `claude plugin marketplace add mksit/agent-toolkit && claude plugin install mksit@agent-toolkit` |
-| Claude Cowork | Install from claude.ai/plugins or the Cowork plugin panel via marketplace `mksit/agent-toolkit` |
-| Codex CLI | `codex plugin marketplace add mksit/agent-toolkit && codex plugin add mksit@agent-toolkit` |
-| ChatGPT workspace import | Admin > Plugins > Add > Import marketplace, repo URL `https://github.com/mksit/agent-toolkit`, path `.agents/plugins`; cloud review limits still apply |
-| omp | `omp plugin marketplace add mksit/agent-toolkit && omp plugin install mksit@agent-toolkit` |
-| Muse | `git clone https://github.com/mksit/agent-toolkit.git && muse plugins install ./agent-toolkit --scope user && muse plugins approve mksit` |
-| ZCode | Reported, not independently tested: Settings > Plugin Management > Discover > `+`, enter `mksit/agent-toolkit` (#368 also mentions the full repository URL; which form ZCode requires is unconfirmed), then Get |
+| Claude Code | `claude plugin marketplace add mksit/agent-skills && claude plugin install mksit@agent-skills` |
+| Claude Cowork | Install from claude.ai/plugins or the Cowork plugin panel via marketplace `mksit/agent-skills` |
+| Codex CLI | `codex plugin marketplace add mksit/agent-skills && codex plugin add mksit@agent-skills` |
+| ChatGPT workspace import | Admin > Plugins > Add > Import marketplace, repo URL `https://github.com/mksit/agent-skills`, path `.agents/plugins`; cloud review limits still apply |
+| omp | `omp plugin marketplace add mksit/agent-skills && omp plugin install mksit@agent-skills` |
+| Muse | `git clone https://github.com/mksit/agent-skills.git && muse plugins install ./agent-skills --scope user && muse plugins approve mksit` |
+| ZCode | Reported, not independently tested: Settings > Plugin Management > Discover > `+`, enter `mksit/agent-skills` (#368 also mentions the full repository URL; which form ZCode requires is unconfirmed), then Get |
 
 Install the whole plugin. Skill-only installers that copy `skills/` alone
 break EGM, because the skills read `agents/`, `resources/formats/`, and
@@ -32,8 +32,8 @@ break EGM, because the skills read `agents/`, `resources/formats/`, and
 
 ### Antigravity App and Antigravity for IDEs
 
-- **Antigravity App**: Run `/plugin`, ask the agent `Install https://github.com/mksit/agent-toolkit`, or manually install into `~/.gemini/config/plugins/mksit/` using the commands below.
-- **Antigravity for IDEs (Extension for Visual Studio Code)**: Run `/plugin`, ask the agent `Install https://github.com/mksit/agent-toolkit`, or manually install into `~/.gemini/config/plugins/mksit/` using the commands below.
+- **Antigravity App**: Run `/plugin`, ask the agent `Install https://github.com/mksit/agent-skills`, or manually install into `~/.gemini/config/plugins/mksit/` using the commands below.
+- **Antigravity for IDEs (Extension for Visual Studio Code)**: Run `/plugin`, ask the agent `Install https://github.com/mksit/agent-skills`, or manually install into `~/.gemini/config/plugins/mksit/` using the commands below.
 - **Antigravity IDE (Standalone)**: Not supported at this time. Although the plugin and skills load from `~/.gemini/config/plugins/mksit/`, standalone Antigravity IDE (tested on macOS and Linux) does not expose the fresh-context subagent tool (`invoke_subagent`) required for Goldfish reviews (`/egm-brainstorm` and `/egm-review`).
 
 The Antigravity App and Antigravity for IDEs share the global plugin directory
@@ -43,8 +43,8 @@ The Antigravity App and Antigravity for IDEs share the global plugin directory
 remove `~/.gemini/config/plugins/mksit` first when updating):
 
 ```sh
-git clone https://github.com/mksit/agent-toolkit.git
-cd agent-toolkit
+git clone https://github.com/mksit/agent-skills.git
+cd agent-skills
 mkdir -p ~/.gemini/config/plugins/mksit
 cp -R plugin.json README.md LICENSE skills agents resources docs assets ~/.gemini/config/plugins/mksit/
 ```

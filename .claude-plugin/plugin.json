@@ -6,15 +6,15 @@
   "author": {
     "name": "mksit"
   },
-  "homepage": "https://github.com/mksit/agent-toolkit",
-  "repository": "https://github.com/mksit/agent-toolkit",
+  "homepage": "https://github.com/mksit/agent-skills",
+  "repository": "https://github.com/mksit/agent-skills",
   "license": "Apache-2.0",
   "keywords": ["spec-driven-development", "design-documents", "design-review"],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/mksit/agent-toolkit/blob/main/docs/claude.md",
-  "supportUrl": "https://github.com/mksit/agent-toolkit/issues",
+  "documentationUrl": "https://github.com/mksit/agent-skills/blob/main/docs/claude.md",
+  "supportUrl": "https://github.com/mksit/agent-skills/issues",
   "privacyPolicyUrl": "https://policies.google.com/privacy",
-  "termsOfServiceUrl": "https://github.com/mksit/agent-toolkit/blob/main/LICENSE",
+  "termsOfServiceUrl": "https://github.com/mksit/agent-skills/blob/main/LICENSE",
   "agents": [
     "./.claude-plugin/agents/bootstrap_orchestrator.md",
     "./.claude-plugin/agents/codebase_details.md",

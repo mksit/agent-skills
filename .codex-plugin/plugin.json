@@ -5,8 +5,8 @@
   "author": {
     "name": "mksit"
   },
-  "homepage": "https://github.com/mksit/agent-toolkit",
-  "repository": "https://github.com/mksit/agent-toolkit",
+  "homepage": "https://github.com/mksit/agent-skills",
+  "repository": "https://github.com/mksit/agent-skills",
   "license": "Apache-2.0",
   "skills": "./skills/",
   "interface": {
@@ -22,10 +22,10 @@
       "Review this proposal for gaps and unclear assumptions.",
       "Review this software design before we build it."
     ],
-    "websiteURL": "https://github.com/mksit/agent-toolkit",
-    "supportURL": "https://github.com/mksit/agent-toolkit/issues",
+    "websiteURL": "https://github.com/mksit/agent-skills",
+    "supportURL": "https://github.com/mksit/agent-skills/issues",
     "privacyPolicyURL": "https://policies.google.com/privacy",
-    "termsOfServiceURL": "https://github.com/mksit/agent-toolkit/blob/main/LICENSE",
+    "termsOfServiceURL": "https://github.com/mksit/agent-skills/blob/main/LICENSE",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg"
   }

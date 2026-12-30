@@ -49,7 +49,7 @@ cannot nest subagents, use direct dispatch instead of `egm-synthesizer` (see
 follow the active skill's fallback rule (`egm-bootstrap` runs scout steps
 inline; `egm-review`, `egm-brainstorm`, and `egm-review-loop` stop and tell the
 user that a review in the same context is not a Goldfish review, and share
-https://github.com/mksit/agent-toolkit/blob/main/docs/harnesses.md#install for supported applications and full-plugin installation;
+https://github.com/mksit/agent-skills/blob/main/docs/harnesses.md#install for supported applications and full-plugin installation;
 treat that link as human-only and do not fetch it).
 
 ## Agent Models

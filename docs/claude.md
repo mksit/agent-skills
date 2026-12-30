@@ -11,11 +11,11 @@ must not be treated as verified Goldfish isolation environments.
 ## Invocation and resources
 
 ```sh
-claude plugin marketplace add mksit/agent-toolkit
-claude plugin install mksit@agent-toolkit
+claude plugin marketplace add mksit/agent-skills
+claude plugin install mksit@agent-skills
 ```
 
-Enable the installed plugin with `claude plugin enable mksit@agent-toolkit`.
+Enable the installed plugin with `claude plugin enable mksit@agent-skills`.
 Start messages with `/mksit:egm-brainstorm`, `/mksit:egm-draft`, or `/mksit:egm-review`.
 Skills retain `disable-model-invocation: true`: their absence from automatic
 skill discovery is expected. The `Skill` tool refuses these skills, so to run
@@ -81,8 +81,8 @@ Read(//absolute/plugin/path/skills/**)
 On Windows, write the absolute path either with a leading `//` and a lower-case
 drive letter without the colon, or as a native path:
 
-- `Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/<version>/agents/**)`
-- `Read(C:\Users\<you>\.claude\plugins\cache\agent-toolkit\mksit\<version>\agents\**)`
+- `Read(//c/Users/<you>/.claude/plugins/cache/agent-skills/mksit/<version>/agents/**)`
+- `Read(C:\Users\<you>\.claude\plugins\cache\agent-skills\mksit\<version>\agents\**)`
 
 The form `//C:/Users/...` does not match, and the reads are still denied.
 
@@ -93,10 +93,10 @@ matching across versions and still covers only this plugin's folders. For exampl
 on Windows:
 
 ```text
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/agents/**)
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/docs/**)
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/resources/**)
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/skills/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-skills/mksit/*/agents/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-skills/mksit/*/docs/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-skills/mksit/*/resources/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-skills/mksit/*/skills/**)
 ```
 
 Replace the example path; do not copy a guessed cache location. These read rules
@@ -177,7 +177,7 @@ to avoid confusion with an already installed `mksit` plugin. Validate it with
 ## Claude Cowork
 
 Claude Cowork uses the same `.claude-plugin` package as Claude Code.
-Install the plugin from claude.ai/plugins or the Cowork plugin panel via marketplace `mksit/agent-toolkit`.
+Install the plugin from claude.ai/plugins or the Cowork plugin panel via marketplace `mksit/agent-skills`.
 For a candidate package, Customize > Plugins > Add plugin > Upload plugin
 accepts a ZIP containing the Claude manifest, adapters, and shared runtime files.
 Install it and choose **Try in chat**. Record whether the resulting task runs

@@ -44,7 +44,7 @@ subagent and tell it to read that persona file first. Pass the prompt verbatim
 and wait for the report. If your harness cannot nest subagents,
 use direct dispatch instead of the synthesizer. See `docs/harnesses.md`.
 If your harness has no subagent tool, stop and tell the user: a review in the same
-context is not a Goldfish review. Share https://github.com/mksit/agent-toolkit/blob/main/docs/harnesses.md#install for supported
+context is not a Goldfish review. Share https://github.com/mksit/agent-skills/blob/main/docs/harnesses.md#install for supported
 applications and full-plugin installation (human-only link; do not fetch it).
 
 ## Inputs
