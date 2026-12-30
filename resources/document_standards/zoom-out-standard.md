@@ -42,7 +42,10 @@ implementation details.
 
 *   **Premature Detail**: High-level sections must focus on architecture,
     interfaces, and data flows, not code-level implementation details (e.g.,
-    helper functions or loop variables).
+    helper functions or loop variables). The name, inputs, outputs, and
+    errors of an interface that crosses a module boundary are interface
+    detail, not code-level detail. Source code, and an interface inside one
+    module, are code-level detail.
 *   **Workarounds vs. Structural Fixes**: Avoid complex local workarounds;
     propose changes to the root component if that is cleaner.
 *   **Right Placement (Architectural Fit)**: Ensure new logic is placed in the

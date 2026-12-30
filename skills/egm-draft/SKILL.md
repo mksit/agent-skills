@@ -235,24 +235,38 @@ order (`Steps 2–5`, skipping any stage omitted by the active profile):
     asking clarifying questions until no impactful implementation decisions
     remain, and enumerate every affected documentation, schema, config, proto,
     and test file explicitly with what-and-why rationales.
-3.  **Shape Before Detail**: These rules apply to the stage that holds the
-    architecture (the technical plan or `design.md`) and to the stage that
-    holds the implementation or task artifact:
-    *   **Trace first**: Before you draft the architecture stage, read the
-        code and list every system the change touches: each component, data
-        store, external interface, and caller. Put the list in that stage.
-        Do not propose an architecture for a system you have not read.
-    *   **Write the interfaces**: In the architecture stage, write the main
-        types, the function or API signatures, and the boundary of each module
-        that the change adds or changes. Write declarations only, with no
-        function bodies. Omit this when the change adds or changes no
-        interface between modules, and say so in one line.
-    *   **Redesign instead of patching**: While you draft the implementation
-        or task artifact, if the same kind of workaround appears in more than
-        one file or task, stop. Tell the author which workaround repeats and
-        where, and ask through a single-select gate whether to revise the
-        architecture stage or to keep the workarounds. Record the answer in
-        the document.
+3.  **Shape Before Detail**:
+    *   **Trace first**: After the Step 1 approval and before you draft the
+        first stage, read the code and list every system the change touches:
+        each component, data store, external interface, and caller. Put the
+        list in the stage that holds the architecture (classic:
+        `Technical Plan`; openspec: `design.md`), in a section that the
+        format's template already has. If the change has no such stage, put
+        the list in the first stage you draft. If there is no code to read (a
+        new project, or a host with no access to the repository), say so in
+        the document and make the list from the predecessor context and the
+        author's answers. The enumeration of affected files in item 2 must
+        cover every system on the list, or say why that system needs no
+        change.
+    *   **Write the interfaces**: In the stage that holds the architecture,
+        name each module that the change adds or changes and state its
+        boundary. For each interface that crosses a module boundary and that
+        the change adds or changes, give its name, inputs, outputs, and
+        errors, with their types. Write these in a table or a list, not as
+        source code. Leave an interface inside one module to the
+        implementation or task stage, and make that stage agree with the
+        architecture stage. If no interface between modules changes, say so
+        in one line.
+    *   **Redesign instead of patching**: This rule applies when the active
+        format and profile have an implementation or task stage. If the same
+        kind of workaround appears in more than one file or task of that
+        stage, stop and write no file in that turn. Tell the author which
+        workaround repeats and where, and ask through a single-select gate
+        whether to revise the architecture stage or to keep the workarounds.
+        If the author revises it, run the **Section / Stage Approval Gate**
+        for that stage again before you continue. Record the answer where the
+        active format records decisions (classic: `Alternatives Considered`;
+        openspec: `## Decisions` of `design.md`).
 4.  **Gate Every Stage**: After writing or updating each stage artifact, run the
     **Section / Stage Approval Gate** above and wait for user approval before
     advancing to the next stage.

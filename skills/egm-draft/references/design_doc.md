@@ -76,9 +76,10 @@ Define the end-to-end user journeys this design enables. Each CUJ must contain:
 
 <!-- Detail the high-level design, architectural choices, system data flows, and
 component interactions. Include ASCII or Mermaid diagrams to clearly model the
-relationships. List every system the change touches. Write the main types,
-signatures, and module boundaries that the change adds or changes, as
-declarations with no function bodies.
+relationships. List every system the change touches. Name each module the
+change adds or changes and state its boundary. For each interface that crosses
+a module boundary, give its name, inputs, outputs, and errors, with their
+types, in a table or a list, not as source code.
 -->
 
 [Explain your architectural choices, data structures, and system component
