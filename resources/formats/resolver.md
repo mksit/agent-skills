@@ -64,7 +64,10 @@ Evaluate strictly in order:
        chat for the target directory or document path to audit (loading
        `resources/formats/classic.md` for non-`openspec/` paths).
    - **All other skills (no rule above selected a format)**: Present **one**
-     single-select question listing `classic` first (never append a recommendation or default prefix to option labels):
+     single-select question. Put the option you recommend first and mark it
+     `(Recommended)`, with one sentence of reason, as the Interaction
+     Invariants of `resources/execution_instructions.md` require. If you have
+     no reason to prefer a format, recommend `classic`:
      - `Classic — Single design doc, design.md in the artifact directory`
      - `OpenSpec — Change bundle (lite): proposal, delta specs, and architecture and decisions design`
      - `OpenSpec — Change bundle (full): adds tasks.md and Implementation Readiness review`
