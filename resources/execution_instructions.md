@@ -20,7 +20,7 @@ directories above each skill's folder (`<plugin-root>/skills/<skill-name>/`).
     `${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md` (or
     `${CLAUDE_PLUGIN_ROOT}/<path>`).
 *   **Pathless `<SKILL>` injection**: If the harness injects a skill without its
-    file path, check `~/.gemini/config/plugins/agent-skills/<path>` directly instead of
+    file path, check `~/.gemini/config/plugins/mksit/<path>` directly instead of
     probing `../../` relative to `cwd`.
 
 Pass spawned subagents the resolved absolute paths of their persona file and

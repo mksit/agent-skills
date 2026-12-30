@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "agent-skills",
+      "name": "mksit",
       "source": "./",
       "policy": {
         "installation": "AVAILABLE",

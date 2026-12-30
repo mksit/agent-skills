@@ -21,7 +21,7 @@ path:
 ```sh
 git clone https://github.com/mksit/agent-skills.git
 muse plugins install ./agent-skills --scope user
-muse plugins approve agent-skills
+muse plugins approve mksit
 ```
 
 `marketplace add` on this repository discovers zero plugins: Muse reads the
@@ -34,10 +34,10 @@ the plugin is enabled, but the ten agent definitions need
 `approve` before activation.
 
 Start a fresh session after installation. The skills surface as
-`plugin:agent-skills:egm-*` with user-invocable-only activation; confirm with
+`plugin:mksit:egm-*` with user-invocable-only activation; confirm with
 `muse skills list --source plugin`. That prints `plugin://` URIs, not
 filesystem paths; get the installed path from the `cache=` field of
-`muse plugins inspect agent-skills`. Do not assume a particular cache directory,
+`muse plugins inspect mksit`. Do not assume a particular cache directory,
 version, or checkout location.
 
 From `<plugin>/skills/<skill>/SKILL.md`, the plugin root is three parent

@@ -33,7 +33,7 @@
     `docs/designs/<feature_name>.md`, register it in `docs/designs/SITEMAP.md`
     if present (else `docs/designs/README.md` if present), and instruct the user
     to run `egm-draft` on `docs/designs/<feature_name>.md` using the host's
-    command form (for example `/agent-skills:egm-draft docs/designs/<feature_name>.md` in
+    command form (for example `/mksit:egm-draft docs/designs/<feature_name>.md` in
     Claude Code and agy CLI, or the skill picker in Codex).
   - **Step 4 Option 1 (Proceed to `egm-draft`)**: Confirm `concepts_brief.md` is
     saved in the resolved scratch directory and instruct the user to start
@@ -86,7 +86,7 @@
        formatting, valid table syntax, and balanced code fences.
     4. *Handoff*: Provide a clickable link to `<DESIGN_PATH>` and recommend
        running `egm-review` on `<DESIGN_PATH>` using the host's command form
-       (for example `/agent-skills:egm-review <DESIGN_PATH>` in Claude Code and agy CLI,
+       (for example `/mksit:egm-review <DESIGN_PATH>` in Claude Code and agy CLI,
        or the skill picker in Codex).
 - **Scratch Reports** (`concepts_brief.md`, `design_draft.md`, `*_report.md`,
   `goldfish_review_report.md`, `{YYYY-MM-DD}_DRIFT_REPORT.md`, and saved raw URL
@@ -159,7 +159,7 @@ issues. If no one can answer, create nothing and end with the question.
    design has one, stop and tell the user where. Then add
    `Design issue: <link>` below the design's title (not in the issue) and share
    the link. Name the next step in the host's command form (for example
-   `/agent-skills:swarm <DESIGN_PATH>` in Claude Code and agy CLI, or
+   `/mksit:swarm <DESIGN_PATH>` in Claude Code and agy CLI, or
    `/swarm <DESIGN_PATH>` on unprefixed hosts).
 3. On Option 1, stop. If the user approves the design later in chat, do step 2
    then.

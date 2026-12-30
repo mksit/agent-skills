@@ -2,7 +2,7 @@
 
 Skills for coding agents, in one plugin that works in many harnesses.
 
-- **Router**: `mksit` selects the skill that fits your task and follows it. Add an action to choose directly, for example `/agent-skills:mksit review`.
+- **Router**: `mksit` selects the skill that fits your task and follows it. Add an action to choose directly, for example `/mksit:mksit review`.
 - **EGM**: Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache-2.0), copied from commit `4022150` with local changes. The `egm-*` skills draft a design, review it with fresh subagents, and build it stage by stage.
 - **Personal skills**: `setup` chooses the model for each agent. `pardon` restates the last message in plain language. `prove` checks that a change really works (adapted from [pstack](https://github.com/mksit/pstack), MIT); `swarm` and `egm-lite` use it. `no-comments` deletes comments and fixes the code that needed them, and `why` explains a decision from the commits and PR discussions (both adapted from pstack, MIT). `swarm` follows the four phases of pstack's `swarm`, with or without a design. Its workflow file, a list of tasks with one agent each and a flowchart, follows the workflow format of [Hya](https://github.com/chrono-foundry/hya).
 
@@ -12,14 +12,14 @@ Skills for coding agents, in one plugin that works in many harnesses.
 
 ```sh
 claude plugin marketplace add mksit/agent-skills
-claude plugin install agent-skills@agent-toolkit
+claude plugin install mksit@agent-toolkit
 ```
 
 ### Codex CLI
 
 ```sh
 codex plugin marketplace add mksit/agent-skills
-codex plugin add agent-skills@agent-toolkit
+codex plugin add mksit@agent-toolkit
 ```
 
 ### Antigravity
@@ -32,7 +32,7 @@ The [install guide](docs/harnesses.md#install) covers the other harnesses.
 
 ## Set up models
 
-Run `/setup` (`/agent-skills:setup` in Claude Code). It proposes a model for each agent and writes your choices to `~/.agents/models.md`. All skills and harnesses read this one file. Each line is `<agent>: <harness> = <model> <effort>`, with more agents or more harnesses after a comma:
+Run `/setup` (`/mksit:setup` in Claude Code). It proposes a model for each agent and writes your choices to `~/.agents/models.md`. All skills and harnesses read this one file. Each line is `<agent>: <harness> = <model> <effort>`, with more agents or more harnesses after a comma:
 
 ```text
 implementer: claude = opus medium
@@ -55,7 +55,7 @@ The file is optional. An agent with no line, or with no value for your harness, 
 3. `/egm-review` reviews the design with fresh subagents and asks for your approval.
 4. `/swarm` builds the approved design.
 
-In Claude Code and Antigravity, add the `/agent-skills:` prefix, for example `/agent-skills:egm-draft` and `/agent-skills:pardon`. In Codex, select the skill in the `$` menu.
+In Claude Code and Antigravity, add the `/mksit:` prefix, for example `/mksit:egm-draft` and `/mksit:pardon`. In Codex, select the skill in the `$` menu.
 
 ## Add a skill
 

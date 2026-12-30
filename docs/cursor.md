@@ -49,7 +49,7 @@ Do not disable an organization policy or overwrite an existing package.
 
    ```sh
    git diff --exit-code HEAD
-   toolkit_candidate="$HOME/.cursor/plugins/local/agent-skills"
+   toolkit_candidate="$HOME/.cursor/plugins/local/mksit"
    mkdir -p "$(dirname "$toolkit_candidate")"
    mkdir "$toolkit_candidate" && {
      cp -R .cursor-plugin skills agents resources docs LICENSE "$toolkit_candidate/" &&
@@ -158,6 +158,6 @@ Propose any Grok Bot implementation separately after these checks.
 
 ## Remove the candidate
 
-Disable the local `agent-skills` plugin in Cursor.
+Disable the local `mksit` plugin in Cursor.
 Remove only the candidate folder that you created, then reload Cursor.
 Retain workspace artifacts and verification evidence.

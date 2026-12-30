@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "agent-skills",
+      "name": "mksit",
       "source": "./",
       "description": "EGM design and review workflows, and personal skills."
     }

@@ -32,7 +32,7 @@ copilot --version
 COPILOT_OFFLINE=true copilot --plugin-dir "$TOOLKIT_ROOT" plugin list
 ```
 
-The last command must list `agent-skills` under external plugins. It checks registration,
+The last command must list `mksit` under external plugins. It checks registration,
 not reviewer execution. For a separate profile, set `COPILOT_HOME` to a new
 directory. This does not disable every user-level skill or project instruction.
 Inspect the host inventories before any live test.
@@ -40,7 +40,7 @@ Inspect the host inventories before any live test.
 After explicit authorization for model usage, start Copilot from the target project:
 
 ```sh
-copilot --plugin-dir "$TOOLKIT_ROOT" --add-dir "$TOOLKIT_ROOT" --agent agent-skills:mksit
+copilot --plugin-dir "$TOOLKIT_ROOT" --add-dir "$TOOLKIT_ROOT" --agent mksit:mksit
 ```
 
 In the first message, supply the absolute package root and requested skill:
@@ -52,7 +52,7 @@ Artifact directory: .dev/docs
 ```
 
 Use `egm-draft` or `egm-review` in later requests. Provide the target document
-for review. Use the `agent-skills:mksit` entry agent so the host mapping loads before a skill.
+for review. Use the `mksit:mksit` entry agent so the host mapping loads before a skill.
 Selecting a reviewer as the main session does not establish a fresh Goldfish context.
 Check `/agent` for name conflicts before use; personal profiles can override package profiles.
 
@@ -81,20 +81,20 @@ This adapter does not assume that Copilot expands variables inside Markdown bodi
 
 Use Copilot's native custom-agent delegation tool. Inspect its exposed schema.
 Select the registered profile by its namespaced ID; do not invent tool arguments.
-Map each canonical persona name to `agent-skills:<name>` for native delegation.
+Map each canonical persona name to `mksit:<name>` for native delegation.
 The entry profile permits `agent` for delegation and `edit` for artifacts.
 Each reviewer permits only `read` and `search`. Reviewers cannot delegate or write reports.
 
 | Profile | Canonical persona |
 | --- | --- |
-| `agent-skills:egm-design` | `agents/design_critic.md` |
-| `agent-skills:egm-codebase-details` | `agents/codebase_details.md` |
-| `agent-skills:egm-comprehension` | `agents/comprehension.md` |
-| `agent-skills:egm-implementation-readiness` | `agents/implementation_readiness.md` |
-| `agent-skills:egm-structural` | `agents/structural.md` |
-| `agent-skills:egm-style` | `agents/style.md` |
-| `agent-skills:egm-zoom-out` | `agents/zoom_out.md` |
-| `agent-skills:egm-inventive-catalyst` | `agents/inventive_catalyst.md` |
+| `mksit:egm-design` | `agents/design_critic.md` |
+| `mksit:egm-codebase-details` | `agents/codebase_details.md` |
+| `mksit:egm-comprehension` | `agents/comprehension.md` |
+| `mksit:egm-implementation-readiness` | `agents/implementation_readiness.md` |
+| `mksit:egm-structural` | `agents/structural.md` |
+| `mksit:egm-style` | `agents/style.md` |
+| `mksit:egm-zoom-out` | `agents/zoom_out.md` |
+| `mksit:egm-inventive-catalyst` | `agents/inventive_catalyst.md` |
 
 Start a new native child for every reviewer invocation, including repeat reviews.
 Use a task that contains only the requested mode, target, line ranges, persona,
@@ -156,8 +156,8 @@ The inspected macOS arm64 CLI binary has SHA-256
 Representative native records, with the local root abbreviated as `<package>`:
 
 ```json
-{"id":"agent-skills:egm-design","source":"plugin","path":"<package>/com.github.copilot/agents/egm-design.agent.md","tools":["read","search"],"userInvocable":false,"mcpServers":{}}
-{"name":"egm-review","commandName":"agent-skills:egm-review","source":"plugin","path":"<package>/skills/egm-review/SKILL.md","enabled":true}
+{"id":"mksit:egm-design","source":"plugin","path":"<package>/com.github.copilot/agents/egm-design.agent.md","tools":["read","search"],"userInvocable":false,"mcpServers":{}}
+{"name":"egm-review","commandName":"mksit:egm-review","source":"plugin","path":"<package>/skills/egm-review/SKILL.md","enabled":true}
 ```
 
 The standalone `skill list` command omitted mounted skills on this version.
