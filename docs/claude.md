@@ -12,11 +12,11 @@ must not be treated as verified Goldfish isolation environments.
 
 ```sh
 claude plugin marketplace add mksit/agent-skills
-claude plugin install mksit@agent-toolkit
+claude plugin install agent-skills@agent-toolkit
 ```
 
-Enable the installed plugin with `claude plugin enable mksit@agent-toolkit`.
-Start messages with `/mksit:egm-brainstorm`, `/mksit:egm-draft`, or `/mksit:egm-review`.
+Enable the installed plugin with `claude plugin enable agent-skills@agent-toolkit`.
+Start messages with `/agent-skills:egm-brainstorm`, `/agent-skills:egm-draft`, or `/agent-skills:egm-review`.
 Skills retain `disable-model-invocation: true`: their absence from automatic
 skill discovery is expected. The `Skill` tool refuses these skills, so to run
 another EGM skill (for example `egm-review-loop` or `egm-resolve` during review
@@ -37,7 +37,7 @@ Put the files of one design in its `designs/<design>/` subfolder, as
 subfolder to subagents as `ScratchDir`. Never place scratch briefs, drafts, or
 reports inside `openspec/`; if the folder resolves inside `openspec/`, stop and
 ask the user for an output directory outside `openspec/`.
-In Claude Code, `mksit:egm-synthesizer` may spawn reviewers (nesting is allowed
+In Claude Code, `agent-skills:egm-synthesizer` may spawn reviewers (nesting is allowed
 up to 3 levels by default), or the main context may dispatch reviewers directly.
 In Claude Cowork, subagents cannot spawn further subagents, so dispatch
 reviewers directly from the main context instead of launching a synthesizer
@@ -81,22 +81,22 @@ Read(//absolute/plugin/path/skills/**)
 On Windows, write the absolute path either with a leading `//` and a lower-case
 drive letter without the colon, or as a native path:
 
-- `Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/<version>/agents/**)`
-- `Read(C:\Users\<you>\.claude\plugins\cache\agent-toolkit\mksit\<version>\agents\**)`
+- `Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/agent-skills/<version>/agents/**)`
+- `Read(C:\Users\<you>\.claude\plugins\cache\agent-toolkit\agent-skills\<version>\agents\**)`
 
 The form `//C:/Users/...` does not match, and the reads are still denied.
 
 A marketplace install lives in a version folder:
-`.../plugins/cache/<marketplace>/mksit/<version>/`. A rule that names one version
+`.../plugins/cache/<marketplace>/agent-skills/<version>/`. A rule that names one version
 stops matching after an update. Replacing only the version segment with `*` keeps
 matching across versions and still covers only this plugin's folders. For example,
 on Windows:
 
 ```text
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/agents/**)
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/docs/**)
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/resources/**)
-Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/mksit/*/skills/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/agent-skills/*/agents/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/agent-skills/*/docs/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/agent-skills/*/resources/**)
+Read(//c/Users/<you>/.claude/plugins/cache/agent-toolkit/agent-skills/*/skills/**)
 ```
 
 Replace the example path; do not copy a guessed cache location. These read rules
@@ -130,7 +130,7 @@ names. Keep the explicit adapter list rather than removing it to silence this no
 ## Reviewer isolation
 
 Spawn a new native Agent of the plugin's registered reviewer type for each
-independent review, for example `mksit:egm-zoom-out`. Do not fork the conversation
+independent review, for example `agent-skills:egm-zoom-out`. Do not fork the conversation
 or resume a previous reviewer. Provide only the task, target, persona/standard
 paths, and explicitly supplied Goldfish context; do not copy parent deliberation.
 
@@ -146,7 +146,7 @@ A plugin subagent's `tools` field cannot restrict Write to specific paths, and
 Claude Code ignores `hooks` and `permissionMode` in plugin subagents. The
 adapter's rule to write only the requested report or brief is therefore an
 instruction, not a host-enforced limit. Writes still follow the session's
-permission rules. When you spawn `mksit:egm-synthesizer`, name the artifact
+permission rules. When you spawn `agent-skills:egm-synthesizer`, name the artifact
 directory you are using in its task. Otherwise it never sees a line from the
 user's prompt, and it drops a folder outside the working directory that only
 agent instructions name. It has no shell, so it checks that path as written and
@@ -171,7 +171,7 @@ accessible files. Pass any required review constraints explicitly and keep
 unrelated history, logs, and memory out of the review task.
 
 For local testing, load a uniquely named copy with `claude --plugin-dir <copy>`
-to avoid confusion with an already installed `mksit` plugin. Validate it with
+to avoid confusion with an already installed `agent-skills` plugin. Validate it with
 `claude plugin validate <copy>/.claude-plugin/plugin.json`.
 
 ## Claude Cowork

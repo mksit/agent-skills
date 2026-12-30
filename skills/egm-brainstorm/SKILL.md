@@ -262,12 +262,12 @@ The `concepts_brief.md` artifact follows this structure:
         section of [execution instructions](../../resources/execution_instructions.md)
         (Claude Code: `${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md`;
         pathless `<SKILL>`:
-        `~/.gemini/config/plugins/mksit/resources/execution_instructions.md`; do
+        `~/.gemini/config/plugins/agent-skills/resources/execution_instructions.md`; do
         not apply the drafting-only section here), then read
         [format resolver](../../resources/formats/resolver.md) (Claude Code:
         `${CLAUDE_PLUGIN_ROOT}/resources/formats/resolver.md`; pathless
         `<SKILL>`:
-        `~/.gemini/config/plugins/mksit/resources/formats/resolver.md`) to select
+        `~/.gemini/config/plugins/agent-skills/resources/formats/resolver.md`) to select
         and read the active Format Module (stop and report if unreadable).
         Never resolve `../../` against `cwd`, skip unset
         `${CLAUDE_PLUGIN_ROOT}`, and never substitute workspace files; do not
@@ -279,7 +279,7 @@ The `concepts_brief.md` artifact follows this structure:
         artifact dictated for the selected option), `## Validation Commands`
         (pre-mutation preflight and fallback matrix), and `## Write Boundary`,
         then direct handoff to `egm-draft` on the created target (if any) using
-        the host's command form (for example `/mksit:egm-draft` on namespaced
+        the host's command form (for example `/agent-skills:egm-draft` on namespaced
         hosts such as Claude Code and agy CLI — never unprefixed `/egm-draft` on
         namespaced hosts — or the skill picker in Codex).
     *   **Option 2: `Continue refining concepts_brief.md in ideation mode`**:

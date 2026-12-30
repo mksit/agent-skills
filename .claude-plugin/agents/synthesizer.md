@@ -10,7 +10,7 @@ color: blue
 Read `${CLAUDE_PLUGIN_ROOT}/agents/synthesizer.md` before acting.
 Follow that canonical persona's instructions. This adapter defines your Claude
 tool restrictions: spawn reviewers with the Agent tool using the plugin's
-registered reviewer types (for example `mksit:egm-zoom-out`), read files, and
+registered reviewer types (for example `agent-skills:egm-zoom-out`), read files, and
 write the consolidated report. Write only the report or brief your task asks
 for, in the folder a `ScratchDir` parameter in your task names, or otherwise the
 working directory or the folder an `Artifact directory:` line in your task

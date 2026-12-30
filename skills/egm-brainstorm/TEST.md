@@ -23,7 +23,7 @@ When evaluating or exploring `egm-brainstorm` interactively in chat, verify:
         aborts without creating an orphan folder if a custom or shadowed schema is present.
     -   Writes only `openspec/changes/<slug>/proposal.md` with a temporary
         `## Alternatives & Risks` section, skips `docs/designs/SITEMAP.md`, never edits
-        `.openspec.yaml`, and directs handoff to `/mksit:egm-draft openspec/changes/<slug>/`.
+        `.openspec.yaml`, and directs handoff to `/agent-skills:egm-draft openspec/changes/<slug>/`.
     -   Prompts single-select on `openspec new change` slug collision (new slug, resume in
         `egm-draft`, or cancel).
     -   When shell or `openspec >= 1.2.0, < 2.0.0` is missing in an OpenSpec repo, warns and allows

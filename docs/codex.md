@@ -46,7 +46,7 @@ For Codex CLI, install the whole plugin, including its personas and standards:
 
 ```sh
 codex plugin marketplace add mksit/agent-skills
-codex plugin add mksit@agent-toolkit
+codex plugin add agent-skills@agent-toolkit
 ```
 
 Start a fresh session after installation. Select the installed `mksit` skill

@@ -28,10 +28,10 @@ Format Module resolved via [format resolver](../../resources/formats/resolver.md
     [execution instructions](../../resources/execution_instructions.md) (Claude
     Code: `${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md`; pathless
     `<SKILL>`:
-    `~/.gemini/config/plugins/mksit/resources/execution_instructions.md`),
+    `~/.gemini/config/plugins/agent-skills/resources/execution_instructions.md`),
     [format resolver](../../resources/formats/resolver.md) (Claude Code:
     `${CLAUDE_PLUGIN_ROOT}/resources/formats/resolver.md`; pathless `<SKILL>`:
-    `~/.gemini/config/plugins/mksit/resources/formats/resolver.md`), and the
+    `~/.gemini/config/plugins/agent-skills/resources/formats/resolver.md`), and the
     selected Format Module (`ActiveFormatModule`; stop and report if
     unreadable). Never resolve `../../` against `cwd`, skip unset
     `${CLAUDE_PLUGIN_ROOT}`, and never substitute workspace files; do not read
@@ -167,7 +167,7 @@ generation order in the same turn:
 1.  **Resolve Active Format Module (Non-Mutating)**: Read
     [format resolver](../../resources/formats/resolver.md) (Claude Code:
     `${CLAUDE_PLUGIN_ROOT}/resources/formats/resolver.md`; pathless `<SKILL>`:
-    `~/.gemini/config/plugins/mksit/resources/formats/resolver.md`) to select and
+    `~/.gemini/config/plugins/agent-skills/resources/formats/resolver.md`) to select and
     read the active Format Module (stop and report if unreadable, never
     resolving `../../` against `cwd`, skipping unset `${CLAUDE_PLUGIN_ROOT}`,
     never substituting workspace files, and never reading repository format
@@ -196,7 +196,7 @@ generation order in the same turn:
             (and no existing target RFC or bundle provides context), prompt the
             user in chat for the problem statement, goals, and technical
             context, or suggest starting `egm-brainstorm` with the host's
-            command form (for example `/mksit:egm-brainstorm` in Claude Code and
+            command form (for example `/agent-skills:egm-brainstorm` in Claude Code and
             agy CLI, or the skill picker in Codex).
 3.  **Verify State, Consensus & Post-Approval Setup**: Present a quick
     confirmation of the ingested context, `ActiveFormatModule`, and chosen depth
@@ -265,6 +265,6 @@ order (`Steps 2–5`, skipping any stage omitted by the active profile):
     where applicable), run any validation commands in `## Validation Commands`
     (halting to repair on blocking errors), provide a clickable link to the
     finalized target, and direct handoff to `egm-review` on that target using
-    the host's command form (for example `/mksit:egm-review <TARGET>` in Claude
+    the host's command form (for example `/agent-skills:egm-review <TARGET>` in Claude
     Code and agy CLI, `/egm-review <TARGET>` on unprefixed hosts, or the skill
     picker in Codex).

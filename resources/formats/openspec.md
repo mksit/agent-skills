@@ -69,7 +69,7 @@ See `resources/formats/resolver.md` (`Target Path Classification` and
        `.openspec.yaml`.
     6. Direct handoff to `egm-draft` on `openspec/changes/<slug>/` using the
        host's command form (for example
-       `/mksit:egm-draft openspec/changes/<slug>/` in Claude Code and agy CLI, or
+       `/agent-skills:egm-draft openspec/changes/<slug>/` in Claude Code and agy CLI, or
        the skill picker in Codex).
 - **Draft (`/egm-draft`)**:
   - Overrides classic-only
@@ -134,7 +134,7 @@ See `resources/formats/resolver.md` (`Target Path Classification` and
     `specs` only on an intentional zero-delta change with `progress.total >= 1`).
     Direct handoff to
     `egm-review` on `openspec/changes/<slug>/` (for example
-    `/mksit:egm-review openspec/changes/<slug>/`).
+    `/agent-skills:egm-review openspec/changes/<slug>/`).
 - **Scratch Reports** (`concepts_brief.md`, `design_draft.md`, `*_report.md`,
   `goldfish_review_report.md`, `{YYYY-MM-DD}_DRIFT_REPORT.md`, and saved raw URL
   pages): Follow [`docs/harnesses.md`](../../docs/harnesses.md#artifact-directory)

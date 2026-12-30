@@ -79,7 +79,7 @@ local path, or a raw log. Do not edit the issue's text or close it.
 
 Take every task whose earlier tasks are done. A task is done when a commit
 names it, or when this session holds its result. Spawn one agent for each, all
-in one message, of the type its `agent` names (`mksit:implementer` in Claude Code),
+in one message, of the type its `agent` names (`agent-skills:implementer` in Claude Code),
 and pass the `id` and `reasoning` of its `model` as the model and effort.
 A task without `model` runs on the session's model. If your harness does not offer
 that agent, or the agent lacks a tool it needs, use the general agent type and

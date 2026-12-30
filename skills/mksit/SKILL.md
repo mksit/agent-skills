@@ -19,7 +19,7 @@ the resources needed for that phase. This skill routes work; it does not
 replace the selected workflow's instructions.
 
 Use `/mksit` as the primary entry point. In hosts that namespace plugin commands,
-use the discovered form, such as `/mksit:mksit`. Action words are arguments to this
+use the discovered form, such as `/agent-skills:mksit`. Action words are arguments to this
 skill, not separately registered host commands. Legacy specialist commands
 remain available.
 

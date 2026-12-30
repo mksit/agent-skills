@@ -6,7 +6,7 @@ Load this descriptor first from `<plugin-root>/resources/formats/resolver.md`
 (relative from a skill: `../../resources/formats/resolver.md`; Claude Code /
 Cowork: `${CLAUDE_PLUGIN_ROOT}/resources/formats/resolver.md`; pathless
 `<SKILL>` injection:
-`~/.gemini/config/plugins/mksit/resources/formats/resolver.md`; stop and report if
+`~/.gemini/config/plugins/agent-skills/resources/formats/resolver.md`; stop and report if
 unreadable) to determine which built-in Format Module applies. Then read
 **only** the selected descriptor (`<plugin-root>/resources/formats/classic.md`
 or `<plugin-root>/resources/formats/openspec.md`; stop and report if unreadable;
