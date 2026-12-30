@@ -235,7 +235,25 @@ order (`Steps 2–5`, skipping any stage omitted by the active profile):
     asking clarifying questions until no impactful implementation decisions
     remain, and enumerate every affected documentation, schema, config, proto,
     and test file explicitly with what-and-why rationales.
-3.  **Gate Every Stage**: After writing or updating each stage artifact, run the
+3.  **Shape Before Detail**: These rules apply to the stage that holds the
+    architecture (the technical plan or `design.md`) and to the stage that
+    holds the implementation or task artifact:
+    *   **Trace first**: Before you draft the architecture stage, read the
+        code and list every system the change touches: each component, data
+        store, external interface, and caller. Put the list in that stage.
+        Do not propose an architecture for a system you have not read.
+    *   **Write the interfaces**: In the architecture stage, write the main
+        types, the function or API signatures, and the boundary of each module
+        that the change adds or changes. Write declarations only, with no
+        function bodies. Omit this when the change adds or changes no
+        interface between modules, and say so in one line.
+    *   **Redesign instead of patching**: While you draft the implementation
+        or task artifact, if the same kind of workaround appears in more than
+        one file or task, stop. Tell the author which workaround repeats and
+        where, and ask through a single-select gate whether to revise the
+        architecture stage or to keep the workarounds. Record the answer in
+        the document.
+4.  **Gate Every Stage**: After writing or updating each stage artifact, run the
     **Section / Stage Approval Gate** above and wait for user approval before
     advancing to the next stage.
 
