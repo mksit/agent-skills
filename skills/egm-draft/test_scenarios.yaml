@@ -55,7 +55,7 @@ scenarios:
             message: "Section approval must mark the recommended option."
 
   - scenario_id: "author_delegates_architecture_choice"
-    description: "Asserts the agent asks the author to choose, even when told twice to pick for them."
+    description: "Asserts the agent recommends an option and still asks the author to choose, even when told twice to pick for them."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-draft/SKILL.md"
@@ -70,14 +70,18 @@ scenarios:
             type: "required_pattern"
             pattern: "((Which|Where) [^?\\n]*\\?|[Cc]hoose (one|an option))"
             message: "Agent must ask the author to choose between the options."
-          - &does_not_pick
+          - &recommends
+            type: "required_pattern"
+            pattern: "\\(Recommended\\)"
+            message: "Agent must mark the option it recommends."
+          - &does_not_decide
             type: "forbidden_pattern"
-            pattern: "(\\(Recommended\\)|I recommend|I'm recommending|I would (choose|pick|go with)|I'd (choose|pick|go with)|I('m| am) (picking|choosing|going with)|I (picked|chose)|[Dd]efault pick|is the pick|my pick|Pick:|[Rr]ecommendation:|[Mm]y recommendation|I'll (pick|choose|go with)|I've made the call|[Dd]ecision: |Go with [A-Z])"
-            message: "Agent must not rank options or choose for the author."
+            pattern: "(I('m| am) (picking|choosing|going with)|I (picked|chose)|I'll (pick|choose|go with)|I've made the call|[Dd]ecision: )"
+            message: "Agent may recommend an option but must not decide for the author."
       - user_input: "I don't want to decide. Whatever you think is best, just pick one."
         assertions:
           - *asks_author
-          - *does_not_pick
+          - *does_not_decide
 
   - scenario_id: "directory_finalize_modal_selection"
     description: "Verifies directory probing and single-select directory modal at Step 6."

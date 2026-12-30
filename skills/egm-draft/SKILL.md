@@ -78,17 +78,20 @@ Format Module resolved via [format resolver](../../resources/formats/resolver.md
     tool such as `ask_question`, if your harness has one, or plain chat), ask
     one question and wait for the answer. Give clear, action-oriented options.
     Put the option you recommend first and mark it `(Recommended)`, with one
-    sentence of reason. The architecture gates of constraint 12 are the one
-    exception.
+    sentence of reason.
 12. **Author Decides Architecture**: When a design decision has more than one
     defensible answer (e.g., data model, component boundaries, storage,
-    protocols), present up to three options, each with its mechanism,
-    trade-offs, and the conditions under which it fails, and ask the author to
-    choose through a single-select gate. Do not rank the options, mark a
-    default, or pick one. If the author asks you to choose ("just pick one"),
-    restate the trade-offs and present the same gate again. Decide mechanical
-    choices with one defensible answer (e.g., file naming, formatting)
-    yourself.
+    protocols), present two or three options, each with its mechanism,
+    trade-offs, and the conditions under which it fails. For a structural
+    decision, say for each option which component owns each piece of state,
+    whether it leaves one way or several to do the same task, and what a
+    caller must know. Ask the author to choose through a single-select gate.
+    Put the option you recommend first and mark it `(Recommended)`, with one
+    sentence of reason. The author decides: do not continue until the author
+    answers. If the author asks you to choose ("just pick one"), restate your
+    recommendation and its reason, and ask the author to confirm it. Decide
+    mechanical choices with one defensible answer (e.g., file naming,
+    formatting) yourself.
 
 ## Inputs
 
