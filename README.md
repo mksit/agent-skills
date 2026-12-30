@@ -12,14 +12,14 @@ Skills for coding agents, in one plugin that works in many harnesses.
 
 ```sh
 claude plugin marketplace add mksit/agent-skills
-claude plugin install mksit@agent-skills
+claude plugin install mksit@agent-toolkit
 ```
 
 ### Codex CLI
 
 ```sh
 codex plugin marketplace add mksit/agent-skills
-codex plugin add mksit@agent-skills
+codex plugin add mksit@agent-toolkit
 ```
 
 ### Antigravity

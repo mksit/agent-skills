@@ -18,11 +18,11 @@ first, then update the copies.
 | Antigravity App | Run `/plugin` or see [installation instructions](#antigravity-app-and-antigravity-for-ides) |
 | Antigravity for IDEs | Run `/plugin` or see [installation instructions](#antigravity-app-and-antigravity-for-ides) |
 | Antigravity IDE (standalone) | Not supported; see [installation instructions](#antigravity-app-and-antigravity-for-ides) |
-| Claude Code | `claude plugin marketplace add mksit/agent-skills && claude plugin install mksit@agent-skills` |
+| Claude Code | `claude plugin marketplace add mksit/agent-skills && claude plugin install mksit@agent-toolkit` |
 | Claude Cowork | Install from claude.ai/plugins or the Cowork plugin panel via marketplace `mksit/agent-skills` |
-| Codex CLI | `codex plugin marketplace add mksit/agent-skills && codex plugin add mksit@agent-skills` |
+| Codex CLI | `codex plugin marketplace add mksit/agent-skills && codex plugin add mksit@agent-toolkit` |
 | ChatGPT workspace import | Admin > Plugins > Add > Import marketplace, repo URL `https://github.com/mksit/agent-skills`, path `.agents/plugins`; cloud review limits still apply |
-| omp | `omp plugin marketplace add mksit/agent-skills && omp plugin install mksit@agent-skills` |
+| omp | `omp plugin marketplace add mksit/agent-skills && omp plugin install mksit@agent-toolkit` |
 | Muse | `git clone https://github.com/mksit/agent-skills.git && muse plugins install ./agent-skills --scope user && muse plugins approve mksit` |
 | ZCode | Reported, not independently tested: Settings > Plugin Management > Discover > `+`, enter `mksit/agent-skills` (#368 also mentions the full repository URL; which form ZCode requires is unconfirmed), then Get |
 
